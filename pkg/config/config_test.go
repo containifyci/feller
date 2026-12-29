@@ -110,7 +110,7 @@ func TestLoadConfig(t *testing.T) {
 	}
 }
 
-func TestFindConfigFile(t *testing.T) { //nolint:paralleltest // uses t.Chdir() in main and sub-tests
+func TestFindConfigFile(t *testing.T) {
 	// Save original working directory
 	originalWd, err := os.Getwd()
 	if err != nil {
@@ -168,7 +168,7 @@ func TestFindConfigFile(t *testing.T) { //nolint:paralleltest // uses t.Chdir() 
 		},
 	}
 
-	for _, tt := range tests { //nolint:paralleltest // sub-tests use t.Chdir()
+	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			// Note: Cannot use t.Parallel() here as sub-tests use t.Chdir()
 			tempDir, cleanup := tt.setupFunc(t)
